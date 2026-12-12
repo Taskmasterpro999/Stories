@@ -20,7 +20,7 @@ Open http://127.0.0.1:4173/Stories/ . Generated HTML can also be opened directly
 2. Run `npm run build` and `npm run check`.
 3. Review the generated homepage and chapter. Commit the JSON and generated HTML together.
 
-All published stories appear automatically in the homepage collection. Previous/next links, chapter contents, sitemap and metadata are generated. The first story remains the introduction. Do not change an existing story slug after publishing; it is a permanent link.
+All published stories appear automatically in the ordered homepage collection. Previous/next links use story names, and the reader shows the current story number separately from its section number. The section list collapses on phones; a sequel can include an expandable recap. The homepage can offer a continue-reading link based only on the current browser's saved reading state. Sitemap and metadata are generated. The first story remains the introduction. Do not change an existing story slug after publishing; it is a permanent link.
 
 ## Publishing
 
@@ -33,6 +33,7 @@ Later, add the custom domain in GitHub Pages settings, configure its DNS and ena
 - The opening story is original historical-inspired fiction, loosely inspired by Shivaji's documented escape from detention at Agra in 1666. Its carpenters, events, dialogue and escape route are invented.
 - A fiction notice appears before the story. An expandable historical note names the inspiration and links to Maharashtra State Gazetteers separately.
 - No claim is made that invented dialogue or escape details are historical fact. Source accounts differ on the historical escape method.
+- Story 02, **రెండు దారులు… ఒక కిరీటం**, is an entirely fictional continuation spanning six years. Its ruler selection, granary incident and two-seat reveal are invented, with no claim of a historical source. Set `kind` to `fictional-sequel`, `source` to `null`, and include a clear editorial explanation for such stories.
 - New stories should show decisions and consequences, cooperation and practical courage. Avoid equating courage with reckless risk, glorifying domination, or portraying a community as an enemy.
 
 ## Design and privacy
@@ -43,6 +44,6 @@ Reader features include text size controls, focus mode, a section contents list,
 
 ## Small chapter illustrations
 
-The first story includes six compact pencil-style fictional illustrations. They share `assets/stage-sketches.jpg` (about 263 KiB), so the browser downloads one image for all six scenes. Each drawing is 288px wide on desktop and 240px on phones, with responsive sizing and descriptive Telugu alt text. The large opening illustration in the reader is replaced by these small drawings; the homepage retains its original SVG.
+Each of the first two stories includes six compact pencil-style fictional illustrations. Story 01 uses `assets/stage-sketches.jpg` (about 263 KiB); Story 02 uses `assets/story-02-sketches.jpg` (about 234 KiB). Each story's six scenes share a single downloaded image. Drawings are 288px wide on desktop and 240px on phones, with responsive sizing and descriptive Telugu alt text. The homepage uses small previews in its ordered story list.
 
 `artwork` on a story defines the image filename, pixel width/height and grid columns/rows. Each section's optional `illustration` defines its zero-based cell, Telugu alt text and caption. Cells run left to right, then top to bottom. New stories without artwork remain text-only. Keep the notice that the drawings are fictional.
