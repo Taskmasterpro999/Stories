@@ -30,6 +30,8 @@ Later, add the custom domain in GitHub Pages settings, configure its DNS and ena
 
 ## Editorial approach
 
+The project's editorial direction is saved in [AGENDA.md](AGENDA.md): alliances, ambition, helping people who need support, thoughtful competition and moving beyond comfortable routines. Each story should have a goal, meaningful opposition, a consequential decision and a twist, while showing the cost of success and mistakes. The original four storytelling principles remain the structure for writing and reviewing stories.
+
 - The opening story is original historical-inspired fiction, loosely inspired by Shivaji's documented escape from detention at Agra in 1666. Its carpenters, events, dialogue and escape route are invented.
 - A fiction notice appears before the story. An expandable historical note names the inspiration and links to Maharashtra State Gazetteers separately.
 - No claim is made that invented dialogue or escape details are historical fact. Source accounts differ on the historical escape method.

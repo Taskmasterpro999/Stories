@@ -157,6 +157,12 @@
   .chapter-nav-card>strong{font-size:16px;line-height:1.9}
   .all-stories-link{font-size:13px;line-height:2}
 }
+.agenda-inner .agenda-inclusion{margin-top:15px}
+.agenda-inner li strong{color:var(--ink);font-weight:600}
+.agenda-context{grid-column:1/-1;border-top:1px solid #e6d8d0;padding-top:23px;display:grid;gap:12px;margin-top:-12px}
+.agenda-context p{max-width:940px;font-size:13px;line-height:2.2}
+.agenda-context strong{color:var(--ink)}
+@media screen and (max-width:760px){.agenda-context{margin-top:0;padding-top:20px;gap:14px}.agenda-context p{font-size:14px;line-height:2.1}}
 /* Grid children must shrink below their contents' intrinsic width. */
 .hero>*,.collection-layout>*,.story-card>*,.purpose>*,.reader-layout>*{min-width:0}
 .reading-column,.reader-sidebar,.toc{max-width:100%;min-width:0}
