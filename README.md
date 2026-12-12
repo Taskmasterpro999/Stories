@@ -40,3 +40,9 @@ Later, add the custom domain in GitHub Pages settings, configure its DNS and ena
 Montserrat for Latin display labels, Lexend Deca for Latin interface details, Noto Sans Telugu for Telugu (Montserrat and Lexend Deca do not provide Telugu glyphs). Google Fonts loads these fonts; system fallbacks remain readable if unavailable. The illustration is an original local SVG.
 
 Reader features include text size controls, focus mode, a section contents list, progress indicator, sharing, saved stories, completion marking and a continue-reading link. Storage is local to the current browser and can be cleared by its settings. Nothing is synced or sent to a server. Visitor analytics has not been configured; there are no fabricated visitor counts.
+
+## Small chapter illustrations
+
+The first story includes six compact pencil-style fictional illustrations. They share `assets/stage-sketches.jpg` (about 263 KiB), so the browser downloads one image for all six scenes. Each drawing is 288px wide on desktop and 240px on phones, with responsive sizing and descriptive Telugu alt text. The large opening illustration in the reader is replaced by these small drawings; the homepage retains its original SVG.
+
+`artwork` on a story defines the image filename, pixel width/height and grid columns/rows. Each section's optional `illustration` defines its zero-based cell, Telugu alt text and caption. Cells run left to right, then top to bottom. New stories without artwork remain text-only. Keep the notice that the drawings are fictional.
