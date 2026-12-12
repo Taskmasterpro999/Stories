@@ -1,7 +1,9 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 const root = fileURLToPath(new URL('../', import.meta.url));
+const cssVersion = createHash('sha256').update(await readFile(path.join(root, 'assets/style.css'))).digest('hex').slice(0, 10);
 const { stories } = JSON.parse(await readFile(path.join(root, 'content/stories.json'), 'utf8'));
 const esc = value => String(value).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const fiction = 'చారిత్రక ప్రేరణతో రాసిన కల్పిత కథ. పాత్రలు, సంభాషణలు, సన్నివేశాలు ఊహాజనితం. ఇది యథాతథ చరిత్ర కాదు.';
@@ -12,7 +14,7 @@ function shell({ title, description, prefix = './', page = '', body, canonical }
 <title>${esc(title)} | అడుగు · ADUGU</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#da3335">
 <meta property="og:type" content="${page === 'reader' ? 'article' : 'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:locale" content="te_IN"><meta property="og:url" content="${canonical}"><link rel="canonical" href="${canonical}">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="${prefix}assets/style.css"><script src="${prefix}assets/app.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="${prefix}assets/style.css?v=${cssVersion}"><script src="${prefix}assets/app.js" defer></script>
 </head><body class="${page}"><a class="skip" href="#main">కంటెంట్‌కు వెళ్లండి</a>
 <header class="site-header"><div class="container header-inner"><a href="${prefix}index.html" class="brand" aria-label="అడుగు — మొదటి పేజీ"><img src="${prefix}assets/favicon.svg" width="37" height="37" alt=""><span>అడుగు<span class="brand-latin" lang="en">ADUGU / STORIES THAT MOVE YOU</span></span></a><nav aria-label="ప్రధాన నావిగేషన్"><a href="${prefix}index.html#stories">కథలు</a><a href="${prefix}index.html#purpose">మన ఉద్దేశం</a><a class="nav-cta" href="${prefix}chapters/${stories[0].slug}.html">చదవడం మొదలుపెట్టు <span aria-hidden="true">↗</span></a></nav></div></header>
 ${body}
